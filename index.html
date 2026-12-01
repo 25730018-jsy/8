@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palette - 퍼스널 컬러 메이크업 조합 탐색</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+
+  <div id="app">
+
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo-wrap" id="logoBtn">
+          <span class="palette-mini-icon" aria-hidden="true">🎨</span>
+          <h1 class="logo">Palette<span class="logo-dot">.</span></h1>
+        </div>
+        <span class="header-badge">PERSONAL COLOR PALETTE · v0.8</span>
+      </div>
+    </header>
+
+    <main class="content">
+
+      <!-- 1. 홈 탭 -->
+      <section class="personal-color-section" id="personalColorSection">
+
+        <div class="promo-carousel" id="promoCarousel" aria-label="프로모션 및 이벤트 배너">
+          <div class="promo-track" id="promoTrack">
+            <div class="promo-slide slide-winter" onclick="switchTab('rank'); setTimeout(() => { const btn = document.querySelector('.rank-tab-btn[data-rank-season=&quot;겨울&quot;]'); if(btn) btn.click(); }, 50);">
+              <div class="promo-content">
+                <span class="promo-pill">❄️ WINTER SEASON PICK</span>
+                <h3 class="promo-title">겨울 쿨톤의 계절! 분위기 딥·트루 조합</h3>
+                <p class="promo-sub">올겨울 가장 사랑받는 겨울 쿨톤 베스트 랭킹 보기 →</p>
+              </div>
+              <div class="promo-icon-badge" aria-hidden="true">❄️</div>
+            </div>
+
+            <div class="promo-slide slide-olive" onclick="goFilteredList('oliveBest')">
+              <div class="promo-content">
+                <span class="promo-pill">OLIVE YOUNG × Palette FESTA</span>
+                <h3 class="promo-title">올영 세일 기간! 추천 3종 세트 최대 35%</h3>
+                <p class="promo-sub">올리브영 베스트 인기 조합 리스트 바로 보기 →</p>
+              </div>
+              <div class="promo-logo-box logo-box-white">
+                <img src="./images/olive.png" alt="올리브영 로고" class="promo-brand-img" />
+              </div>
+            </div>
+
+            <div class="promo-slide slide-musinsa" onclick="goFilteredList('musinsaBest')">
+              <div class="promo-content">
+                <span class="promo-pill">MUSINSA BEAUTY WEEK</span>
+                <h3 class="promo-title">무신사 뷰티 할인 기간! 인기 제품 보러가기</h3>
+                <p class="promo-sub">무신사 뷰티 베스트 조합 리스트 바로 보기 →</p>
+              </div>
+              <div class="promo-logo-box logo-box-black">
+                <img src="./images/musinsa.png" alt="무신사 뷰티 로고" class="promo-brand-img" />
+              </div>
+            </div>
+
+            <div class="promo-slide slide-pro" onclick="openProModal()">
+              <div class="promo-content">
+                <span class="promo-pill">💎 PALETTE PRO 멤버십</span>
+                <h3 class="promo-title">유료 구독하면 AI 퍼스널 진단까지 가능!</h3>
+                <p class="promo-sub">정밀 12톤 진단부터 1:1 파우치 컨설팅까지 →</p>
+              </div>
+              <div class="promo-icon-badge" aria-hidden="true">👑</div>
+            </div>
+          </div>
+
+          <div class="promo-controls">
+            <div class="promo-dots" id="promoDots">
+              <button type="button" class="promo-dot active" data-slide="0" aria-label="1번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="1" aria-label="2번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="2" aria-label="3번 배너"></button>
+              <button type="button" class="promo-dot" data-slide="3" aria-label="4번 배너"></button>
+            </div>
+            <div class="promo-arrows">
+              <button type="button" class="promo-arrow-btn" id="promoPrevBtn" aria-label="이전 배너">‹</button>
+              <span class="promo-counter" id="promoCounter">1 / 4</span>
+              <button type="button" class="promo-arrow-btn" id="promoNextBtn" aria-label="다음 배너">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-banner">
+          <div class="hero-text-col">
+            <span class="hero-tag">12-TONE MAKEUP ATELIER</span>
+            <h2 class="hero-title">나만의 컬러 팔레트를<br>꾹 눌러 조합 완성!</h2>
+            <p class="hero-desc">팔레트 팬을 터치해 3종 풀세트를 확인하세요</p>
+          </div>
+          <div class="hero-3d-wrap">
+            <img src="./images/logo.png" alt="Palette 로고" class="hero-logo-img" />
+          </div>
+        </div>
+
+        <div class="palette-board">
+          <div class="palette-board-top">
+            <div>
+              <h3>STEP 1. 계절 물감 선택</h3>
+              <p>팔레트 위의 계절 컬러 칸을 눌러보세요</p>
+            </div>
+            <div class="palette-thumb-hole" title="Artist Palette"></div>
+          </div>
+
+          <div class="season-group" id="seasonGroup">
+            <button type="button" class="season-btn" data-season="봄">
+              <span class="paint-blob paint-spring"></span>
+              <span class="season-name">봄</span>
+              <span class="season-en">SPRING</span>
+            </button>
+            <button type="button" class="season-btn" data-season="여름">
+              <span class="paint-blob paint-summer"></span>
+              <span class="season-name">여름</span>
+              <span class="season-en">SUMMER</span>
+            </button>
+            <button type="button" class="season-btn" data-season="가을">
+              <span class="paint-blob paint-autumn"></span>
+              <span class="season-name">가을</span>
+              <span class="season-en">AUTUMN</span>
+            </button>
+            <button type="button" class="season-btn" data-season="겨울">
+              <span class="paint-blob paint-winter"></span>
+              <span class="season-name">겨울</span>
+              <span class="season-en">WINTER</span>
+            </button>
+          </div>
+
+          <div id="subtoneWrapper" class="hidden">
+            <div class="subtone-title">STEP 2. 세부 톤 팬 선택 (터치 시 팔레트 이동)</div>
+            <div class="subtone-group" id="subtoneGroup"></div>
+          </div>
+        </div>
+
+        <!-- 상하 2단 풀와이드 큐레이션 -->
+        <div class="home-showcase">
+          <div class="showcase-header">
+            <span class="showcase-title">PALETTE CURATION</span>
+            <span class="showcase-sub">원하는 메뉴를 눌러 바로 이동</span>
+          </div>
+
+          <div class="home-stack-2">
+            <!-- 1단: 4계절 1등 TOP 4 (봄·여름·가을·겨울 1위 간추린 미리보기 포함) -->
+            <button type="button" class="home-wide-card" onclick="switchTab('top4')">
+              <div class="wide-card-head">
+                <div class="wide-card-title-group">
+                  <span class="feature-badge">SEASON TOP 4</span>
+                  <h4>4계절 1등 TOP 4</h4>
+                </div>
+                <span class="wide-card-arrow">전체 보기 →</span>
+              </div>
+              <div class="top4-mini-preview" id="homeTop4Preview">
+                <div class="mini-season-box">
+                  <span class="mini-season-tag spring">🌸 봄 1위</span>
+                  <span class="mini-season-name">불러오는 중...</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag summer">💧 여름 1위</span>
+                  <span class="mini-season-name">불러오는 중...</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag autumn">🍂 가을 1위</span>
+                  <span class="mini-season-name">불러오는 중...</span>
+                </div>
+                <div class="mini-season-box">
+                  <span class="mini-season-tag winter">❄️ 겨울 1위</span>
+                  <span class="mini-season-name">불러오는 중...</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- 2단: 12색 톤 가이드 (기존처럼 누르면 가이드 화면 진입) -->
+            <button type="button" class="home-wide-card guide-wide-card" onclick="switchTab('guide')">
+              <div class="guide-wide-inner">
+                <div class="feature-illust-box illust-latte wide-guide-icon">
+                  <svg viewBox="0 0 80 80" width="46" height="46" aria-hidden="true">
+                    <rect x="16" y="20" width="48" height="40" rx="9" fill="#d7b89c" stroke="#a68160" stroke-width="2"/>
+                    <circle cx="28" cy="33" r="5.5" fill="#ffb5a7"/>
+                    <circle cx="40" cy="33" r="5.5" fill="#f28482"/>
+                    <circle cx="52" cy="33" r="5.5" fill="#cdb4db"/>
+                    <circle cx="28" cy="47" r="5.5" fill="#e29578"/>
+                    <circle cx="40" cy="47" r="5.5" fill="#b56576"/>
+                    <circle cx="52" cy="47" r="5.5" fill="#6d597a"/>
+                  </svg>
+                </div>
+                <div class="feature-card-body">
+                  <span class="feature-badge">12-TONE GUIDE</span>
+                  <h4>12색 톤 가이드</h4>
+                  <p>12가지 퍼스널 컬러 특징 한눈에 보기</p>
+                </div>
+                <span class="wide-card-arrow">자세히 →</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1-2. 4계절 1등 TOP 4 전용 화면 -->
+      <section class="top4-section hidden" id="top4Section">
+        <div class="guide-top-bar">
+          <button type="button" class="guide-back-btn" onclick="switchTab('home')">← 홈으로</button>
+          <span class="header-badge">SEASON TOP 4</span>
+        </div>
+
+        <div class="explore-header">
+          <span class="explore-sub">SEASON CHAMPION</span>
+          <h2 class="explore-title">4계절 톤별 1등 TOP 4</h2>
+        </div>
+
+        <div class="card-list" id="top4CardList"></div>
+
+        <div class="top4-footer-action">
+          <button type="button" class="full-rank-btn" onclick="switchTab('rank')">
+            👑 전체 랭킹 보기 →
+          </button>
+        </div>
+      </section>
+
+      <!-- 1-3. 12색 톤 가이드 전용 화면 -->
+      <section class="guide-section hidden" id="guideSection">
+        <div class="guide-top-bar">
+          <button type="button" class="guide-back-btn" onclick="switchTab('home')">← 홈으로</button>
+          <span class="header-badge">12-TONE GUIDE</span>
+        </div>
+
+        <div class="explore-header">
+          <span class="explore-sub">PERSONAL COLOR DICTIONARY</span>
+          <h2 class="explore-title">12가지 퍼스널 컬러 특징 가이드</h2>
+        </div>
+
+        <div id="toneGuideContainer" class="guide-container"></div>
+      </section>
+
+      <!-- 2. 팔레트 탭 (구 리스트 + 검색 통합) -->
+      <section class="result-section hidden" id="resultSection">
+        <div class="explore-header">
+          <span class="explore-sub">MAKEUP PALETTE</span>
+          <h2 class="explore-title">메이크업 조합 탐색</h2>
+        </div>
+
+        <div class="search-row">
+          <select id="toneSelect" class="tone-select" aria-label="퍼스널컬러 톤 선택">
+            <option value="ALL">전체 (300)</option>
+            <option value="봄 라이트">봄 라이트</option>
+            <option value="봄 트루">봄 트루</option>
+            <option value="봄 브라이트">봄 브라이트</option>
+            <option value="여름 라이트">여름 라이트</option>
+            <option value="여름 트루">여름 트루</option>
+            <option value="여름 소프트">여름 뮤트</option>
+            <option value="가을 소프트">가을 뮤트</option>
+            <option value="가을 트루">가을 트루</option>
+            <option value="가을 딥">가을 딥</option>
+            <option value="겨울 브라이트">겨울 브라이트</option>
+            <option value="겨울 트루">겨울 트루</option>
+            <option value="겨울 딥">겨울 딥</option>
+          </select>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="브랜드·제품·톤 검색 (예: 롬앤, 틴트)"
+          />
+        </div>
+
+        <div class="filter-wrap" id="filterChips">
+          <div class="filter-row">
+            <div class="filter-chips">
+              <button type="button" class="filter-chip" data-filter="under40k">4만원 이하</button>
+              <button type="button" class="filter-chip" data-filter="lipTint">틴트·글로스</button>
+              <button type="button" class="filter-chip" data-filter="eyePalette">아이팔레트</button>
+              <button type="button" class="filter-chip" data-filter="oliveBest">올영 베스트</button>
+            </div>
+            <div class="filter-actions">
+              <button type="button" id="moreFilterBtn" class="more-btn" title="필터 더보기">+</button>
+              <button type="button" id="resetFilterBtn" class="reset-btn" title="필터 초기화">↻</button>
+            </div>
+          </div>
+
+          <div class="extra-filter-chips hidden" id="extraFilterChips">
+            <button type="button" class="filter-chip" data-filter="musinsaBest">무신사 뷰티</button>
+            <button type="button" class="filter-chip" data-filter="under30k">3만원 이하</button>
+            <button type="button" class="filter-chip" data-filter="under50k">5만원 이하</button>
+            <button type="button" class="filter-chip" data-filter="brandRomand">롬앤</button>
+            <button type="button" class="filter-chip" data-filter="brandClio">클리오</button>
+            <button type="button" class="filter-chip" data-filter="brandPeripera">페리페라</button>
+            <button type="button" class="filter-chip" data-filter="brandDasique">데이지크</button>
+            <button type="button" class="filter-chip" data-filter="blusherPoint">블러셔·치크</button>
+            <button type="button" class="filter-chip" data-filter="moodGlow">글로우·촉촉</button>
+            <button type="button" class="filter-chip" data-filter="moodMute">음영·무드</button>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <span class="result-count" id="resultCountText">총 300개 조합</span>
+          <div class="sort-wrap">
+            <span class="sort-label">정렬</span>
+            <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+              <option value="recommend">추천순</option>
+              <option value="sales">판매순</option>
+              <option value="purchase">구매순</option>
+              <option value="priceAsc">낮은 가격순</option>
+              <option value="priceDesc">높은 가격순</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-list" id="cardList"></div>
+      </section>
+
+      <!-- 3. 인기 랭킹 탭 -->
+      <section class="rank-section hidden" id="rankSection">
+        <div class="rank-hero-card">
+          <div class="rank-hero-text">
+            <span class="rank-hero-badge">👑 WEEKLY FULL RANKING</span>
+            <h2>실시간 전체 인기 랭킹</h2>
+            <p>누적 구매와 인기도 기준 전체 순위 TOP 30</p>
+          </div>
+          <div class="rank-hero-visual" aria-hidden="true">
+            <svg viewBox="0 0 80 80" width="58" height="58">
+              <rect x="10" y="45" width="17" height="21" rx="3" fill="#e5d0b8"/>
+              <rect x="31" y="34" width="18" height="32" rx="3" fill="#d99b52"/>
+              <rect x="53" y="49" width="17" height="17" rx="3" fill="#cfa582"/>
+              <path d="M31 27 L34.5 18 L40 23.5 L45.5 18 L49 27 Z" fill="#f4b942" stroke="#b87314" stroke-width="1.2"/>
+              <text x="40" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="rank-season-tabs" id="rankSeasonTabs">
+          <button type="button" class="rank-tab-btn active" data-rank-season="ALL">🏆 전체 TOP 30</button>
+          <button type="button" class="rank-tab-btn" data-rank-season="봄">🌸 봄웜 랭킹</button>
+          <button type="button" class="rank-tab-btn" data-rank-season="여름">💧 여름쿨 랭킹</button>
+          <button type="button" class="rank-tab-btn" data-rank-season="가을">🍂 가을웜 랭킹</button>
+          <button type="button" class="rank-tab-btn" data-rank-season="겨울">❄️ 겨울쿨 랭킹</button>
+        </div>
+
+        <div class="card-list" id="rankCardList"></div>
+      </section>
+
+      <!-- 4. 마이 파우치 탭 -->
+      <section class="pouch-section hidden" id="pouchSection">
+        <div class="explore-header">
+          <span class="explore-sub">MY POUCH · PERSONALIZATION</span>
+          <h2 class="explore-title">마이 파우치</h2>
+        </div>
+
+        <div class="pouch-auth-box" id="pouchAuthBox"></div>
+
+        <!-- 4개 서브탭: 화장품 / 세트 / 최근 본 / 비교 -->
+        <div class="pouch-subtabs" id="pouchSubTabs">
+          <button type="button" class="pouch-subtab-btn active" data-pouch-tab="items" id="pouchTabItems">
+            💄 화장품 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="sets" id="pouchTabSets">
+            🎁 세트 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="recent" id="pouchTabRecent">
+            🕒 최근 본 (0)
+          </button>
+          <button type="button" class="pouch-subtab-btn" data-pouch-tab="compare" id="pouchTabCompare">
+            ⚖️ 비교 (0/3)
+          </button>
+        </div>
+
+        <div class="search-row" id="pouchSearchRow">
+          <input
+            type="text"
+            id="pouchSearchInput"
+            class="search-input"
+            placeholder="찜한 화장품 · 세트 · 톤 검색"
+          />
+          <button type="button" id="pouchSearchClearBtn" class="reset-btn" title="검색어 지우기">↻</button>
+        </div>
+
+        <div class="result-bar">
+          <span class="result-count" id="pouchCountText">총 0개 저장됨</span>
+          <button type="button" class="pouch-reset-data-btn" id="resetPersonalDataBtn" onclick="openPouchResetModal()">
+            🗑️ 현재 탭 초기화
+          </button>
+        </div>
+
+        <div class="card-list" id="pouchCardList"></div>
+      </section>
+
+    </main>
+
+    <!-- 조합 상세보기 & 한줄평 모달 -->
+    <div class="detail-modal-backdrop hidden" id="detailModalBackdrop" onclick="closeDetailModal()">
+      <div class="detail-modal-card" id="detailModalContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- 마이 파우치 탭별 초기화 확인 커스텀 모달 -->
+    <div class="pro-modal-backdrop hidden" id="pouchResetModalBackdrop" onclick="closePouchResetModal()">
+      <div class="pro-modal-card" onclick="event.stopPropagation()">
+        <div class="pro-modal-top">
+          <span class="pro-modal-badge">🗑️ 데이터 초기화 확인</span>
+          <button type="button" class="pro-modal-close" onclick="closePouchResetModal()" aria-label="닫기">✕</button>
+        </div>
+        <h3 class="pro-modal-title" id="pouchResetModalTitle">현재 탭 기록을 초기화할까요?</h3>
+        <p class="pro-modal-desc" id="pouchResetModalDesc">선택한 탭의 저장 목록만 비워지며, 로그인 상태는 유지됩니다.</p>
+        <div class="modal-confirm-btns">
+          <button type="button" class="modal-cancel-btn" onclick="closePouchResetModal()">취소</button>
+          <button type="button" class="modal-danger-btn" onclick="confirmPouchTabReset()">초기화하기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Palette PRO 구독 모달창 -->
+    <div class="pro-modal-backdrop hidden" id="proModalBackdrop" onclick="closeProModal()">
+      <div class="pro-modal-card" onclick="event.stopPropagation()">
+        <div class="pro-modal-top">
+          <span class="pro-modal-badge">💎 PALETTE PRO MEMBERSHIP</span>
+          <button type="button" class="pro-modal-close" onclick="closeProModal()" aria-label="닫기">✕</button>
+        </div>
+        <h3 class="pro-modal-title">AI 정밀 퍼스널 컬러 진단부터<br>맞춤 파우치 컨설팅까지</h3>
+        <p class="pro-modal-desc">월 <strong>2,900원</strong>으로 나에게 딱 맞는 12톤 정밀 진단과 전문가 추천 조합을 무제한으로 이용하세요.</p>
+        <ul class="pro-modal-list">
+          <li>✨ 카메라 기반 AI 12톤 정밀 퍼스널 진단</li>
+          <li>💄 내 파우치 화장품 톤 매칭도 정밀 분석</li>
+          <li>🎁 올리브영·무신사 뷰티 전용 시크릿 할인 쿠폰</li>
+        </ul>
+        <button type="button" class="pro-modal-cta" onclick="closeProModal(); switchTab('guide');">
+          12색 톤 가이드 먼저 둘러보기 →
+        </button>
+      </div>
+    </div>
+
+    <!-- 하단 피드백 토스트 알림 -->
+    <div class="toast-banner hidden" id="toastBanner" role="status" aria-live="polite"></div>
+
+    <!-- 하단 고정 4탭 네비게이션 (홈 | 인기 랭킹 | 팔레트 | 마이 파우치) -->
+    <nav class="bottom-nav">
+      <button type="button" class="bottom-nav-btn active" id="bNavHome">
+        <span class="b-icon">🏠</span>
+        <span>홈</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bNavRank">
+        <span class="b-icon">👑</span>
+        <span>인기 랭킹</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bNavList">
+        <span class="b-icon">🎨</span>
+        <span>팔레트</span>
+      </button>
+      <button type="button" class="bottom-nav-btn" id="bNavPouch">
+        <span class="b-icon">👝</span>
+        <span>마이 파우치</span>
+        <span class="nav-badge hidden" id="pouchNavBadge">0</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    function openProModal() {
+      const modal = document.getElementById("proModalBackdrop");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeProModal() {
+      const modal = document.getElementById("proModalBackdrop");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function goFilteredList(filterKey) {
+      if (typeof switchTab === "function") switchTab("list");
+      setTimeout(() => {
+        const resetBtn = document.getElementById("resetFilterBtn");
+        if (resetBtn) resetBtn.click();
+
+        const extraWrap = document.getElementById("extraFilterChips");
+        const moreBtn = document.getElementById("moreFilterBtn");
+        if (filterKey === "musinsaBest" && extraWrap && extraWrap.classList.contains("hidden")) {
+          if (moreBtn) moreBtn.click();
+        }
+
+        const chip = document.querySelector(`.filter-chip[data-filter="${filterKey}"]`);
+        if (chip && !chip.classList.contains("active")) {
+          chip.click();
+        }
+      }, 60);
+    }
+
+    (function () {
+      const track = document.getElementById("promoTrack");
+      const dots = document.querySelectorAll(".promo-dot");
+      const counter = document.getElementById("promoCounter");
+      const prevBtn = document.getElementById("promoPrevBtn");
+      const nextBtn = document.getElementById("promoNextBtn");
+      if (!track) return;
+
+      let currentSlide = 0;
+      const totalSlides = 4;
+
+      function goToSlide(index) {
+        currentSlide = (index + totalSlides) % totalSlides;
+        track.style.transform = `translateX(-${currentSlide * 100}%)`;
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === currentSlide));
+        if (counter) counter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      }
+
+      let timer = setInterval(() => goToSlide(currentSlide + 1), 3500);
+
+      function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goToSlide(currentSlide + 1), 3500);
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(Number(dot.dataset.slide));
+          resetTimer();
+        });
+      });
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(currentSlide - 1);
+          resetTimer();
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          goToSlide(currentSlide + 1);
+          resetTimer();
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
